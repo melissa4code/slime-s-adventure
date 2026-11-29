@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "SimpleRandomWalkParameters_", menuName = "PCG/SimpleRandomWalkData")]
+[CreateAssetMenu(fileName = "SimpleRandomWalkParameters_", menuName = "Scriptable Objects/SimpleRandomWalkData")]
 public class SimpleRandomWalkSO : ScriptableObject
 {
     /// <summary>

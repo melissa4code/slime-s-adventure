@@ -1,14 +1,14 @@
 using UnityEditor;
 using UnityEngine;
 
-[CustomEditor(typeof(AbstractDungeonGenerator), true)]
+[CustomEditor(typeof(DungeonGenerator))]
 public class RandomDungeonGeneratorEditor : Editor
 {
-    AbstractDungeonGenerator generator;
+    DungeonGenerator generator;
 
     void Awake()
     {
-        generator = (AbstractDungeonGenerator)target;
+        generator = (DungeonGenerator)target;
     }
 
     public override void OnInspectorGUI()
@@ -20,6 +20,11 @@ public class RandomDungeonGeneratorEditor : Editor
         if (GUILayout.Button("Test Dungeon Generation"))
         {
             generator.GenerateDungeon();
+        }
+        // if custom button is pressed
+        if (GUILayout.Button("Clear Tilemap"))
+        {
+            generator.tilemapVisualizer.Clear();
         }
     }
 }
