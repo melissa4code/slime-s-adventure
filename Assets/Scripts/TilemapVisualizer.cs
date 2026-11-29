@@ -70,8 +70,13 @@ public class TilemapVisualizer : MonoBehaviour
         PaintSingleTile(wallTilemap, wallTile, position);
     }
 
+    /// <summary>
+    /// Pant all the tiles in a room the same tile
+    /// </summary>
+    /// <param name="floorPositions">List of floor positions in the room</param>
     public void PaintSingleRoom(IEnumerable<Vector2Int> floorPositions)
     {
+        // select a random floor tile to paint with
         var floorTile = colourTiles[Random.Range(0, colourTiles.Length)];
         PaintTiles(floorPositions, floorTilemap, floorTile);
     }

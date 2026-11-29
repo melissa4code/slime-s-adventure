@@ -2,10 +2,15 @@ using UnityEngine;
 
 public abstract class AbstractDungeonGenerator : MonoBehaviour
 {
+    /// <summary>
+    /// Used to visualize the generated dungeon
+    /// </summary>
     [SerializeField]
     protected TilemapVisualizer tilemapVisualizer = null;
+    /// <summary>
+    /// The position to start generation from
+    /// </summary>
     [SerializeField]
-    // position to start generation from
     protected Vector2Int startPosition = Vector2Int.zero;
 
     /// <summary>

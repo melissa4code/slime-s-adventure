@@ -7,11 +7,11 @@ using UnityEngine;
 public static class ProceduralGenerationAlgorithms
 {
     /// <summary>
-    /// Simple random walk algorithm to generate a path
+    /// Simple random walk algorithm to generate using a path
     /// </summary>
     /// <param name="startPosition">The position to start walking from</param>
     /// <param name="walkLength">How many steps to take</param>
-    /// <returns>HashSet<Vector2Int> path</returns>
+    /// <returns>List of positions on the path</returns>
     public static HashSet<Vector2Int> SimpleRandomWalk(Vector2Int startPosition, int walkLength)
     {
         // initialize the path with the start position
@@ -39,16 +39,18 @@ public static class ProceduralGenerationAlgorithms
     /// </summary>
     /// <param name="startPosition">The position to start from</param>
     /// <param name="corridorLength">The length of the corridor to generate</param>
-    /// <returns>List<Vector2Int> corridorPath</returns>
+    /// <returns>List of positions in the corridor</returns>
     public static List<Vector2Int> RandomWalkCorridor(Vector2Int startPosition, int corridorLength)
     {
         List<Vector2Int> path = new List<Vector2Int>
         {
             startPosition
         };
+        // choose a random direction to travel in
         var direction = Direction2D.getRandomCardinalDirection();
         var currentPosition = startPosition;
 
+        // take corridorLength steps in the random direction
         for (int i = 0; i < corridorLength; i++)
         {
             currentPosition += direction;
@@ -59,24 +61,25 @@ public static class ProceduralGenerationAlgorithms
     }
 
     /// <summary>
-    /// 
+    /// Split the space into rooms with a minimum width and height value.
     /// </summary>
-    /// <param name="spaceToSplit"></param>
-    /// <param name="minWidth"></param>
-    /// <param name="minHeight"></param>
-    /// <returns></returns>
+    /// <param name="spaceToSplit">Bounds of the space to split</param>
+    /// <param name="minWidth">The minimum width of each room</param>
+    /// <param name="minHeight">The minimum height of each room</param>
+    /// <returns>List of BoundsInt for each room</returns>
     public static List<BoundsInt> BinarySpacePartitioning(BoundsInt spaceToSplit, int minWidth, int minHeight)
     {
         Queue<BoundsInt> roomsQueue = new Queue<BoundsInt>();
         List<BoundsInt> roomsList = new List<BoundsInt>();
         roomsQueue.Enqueue(spaceToSplit);
 
-        // while there ar rooms in the queue
+        // while there are rooms in the queue
         while (roomsQueue.Count > 0)
         {
+            // pop a room out of the queue
             var room = roomsQueue.Dequeue();
 
-            // ignore room that is too small
+            // ignore a room that is too small
             if (room.size.y >= minHeight && room.size.x >= minWidth)
             {
                 if (Random.value < 0.5)
@@ -119,6 +122,12 @@ public static class ProceduralGenerationAlgorithms
         return roomsList;
     }
 
+    /// <summary>
+    /// Split the room horizontally
+    /// </summary>
+    /// <param name="room">Bounds of the room to split</param>
+    /// <param name="minHeight">The minimum height of a room</param>
+    /// <param name="roomsQueue">The queue of rooms to split</param>
     private static void SplitHorizontally(BoundsInt room, int minHeight, Queue<BoundsInt> roomsQueue)
     {
         var ySplit = Random.Range(1, room.size.y); // (minHeight, room.size.y - minHeight);
@@ -129,10 +138,17 @@ public static class ProceduralGenerationAlgorithms
             // new size
             new Vector3Int(room.size.x, room.size.y - ySplit, room.size.z));
 
+        // add the new rooms to the queue of rooms to split
         roomsQueue.Enqueue(room1);
         roomsQueue.Enqueue(room2);
     }
 
+    /// <summary>
+    /// Split the room vertically
+    /// </summary>
+    /// <param name="room">Bounds of the room to split</param>
+    /// <param name="minWidth">The minimum width of a room</param>
+    /// <param name="roomsQueue">The queue of rooms to split</param>
     private static void SplitVertically(BoundsInt room, int minWidth, Queue<BoundsInt> roomsQueue)
     {
         var xSplit = Random.Range(1, room.size.x); // (minWidth, room.size.y - minWidth);
@@ -143,6 +159,7 @@ public static class ProceduralGenerationAlgorithms
             // new size
             new Vector3Int(room.size.x - xSplit, room.size.y, room.size.z));
 
+        // add the new rooms to the queue of rooms to split
         roomsQueue.Enqueue(room1);
         roomsQueue.Enqueue(room2);
     }
@@ -153,6 +170,9 @@ public static class ProceduralGenerationAlgorithms
 /// </summary>
 public static class Direction2D
 {
+    /// <summary>
+    /// List of cardinal directions as Vector2Int
+    /// </summary>
     public static List<Vector2Int> cardinalDirectionsList = new List<Vector2Int>
     {
         Vector2Int.up,

@@ -17,7 +17,7 @@ public class RandomDungeonGeneratorEditor : Editor
         base.OnInspectorGUI();
 
         // if custom button is pressed
-        if (GUILayout.Button("Create Dungeon"))
+        if (GUILayout.Button("Test Dungeon Generation"))
         {
             generator.GenerateDungeon();
         }
