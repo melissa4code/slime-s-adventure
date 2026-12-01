@@ -10,7 +10,7 @@ using Random = UnityEngine.Random;
 public class TilemapVisualizer : MonoBehaviour
 {
     [SerializeField]
-    private Tilemap floorTilemap, wallTilemap;
+    private Tilemap floorTilemap;
 
     [SerializeField]
     private TileBase floorTile, wallTile;
@@ -58,7 +58,6 @@ public class TilemapVisualizer : MonoBehaviour
     public void Clear()
     {
         floorTilemap.ClearAllTiles();
-        wallTilemap.ClearAllTiles();
     }
 
     /// <summary>
@@ -67,11 +66,11 @@ public class TilemapVisualizer : MonoBehaviour
     /// <param name="position">The position to paint</param>
     public void PaintSingleBasicWall(Vector2Int position)
     {
-        PaintSingleTile(wallTilemap, wallTile, position);
+        PaintSingleTile(floorTilemap, wallTile, position);
     }
 
     /// <summary>
-    /// Pant all the tiles in a room the same tile
+    /// Paint all the tiles in a room the same tile
     /// </summary>
     /// <param name="floorPositions">List of floor positions in the room</param>
     public void PaintSingleRoom(IEnumerable<Vector2Int> floorPositions)

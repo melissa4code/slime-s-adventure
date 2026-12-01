@@ -13,8 +13,13 @@ public static class WallGenerator
     {
         // locate the wall positions
         var basicWallPositions = FindWallsInDirections(floorPositions, Direction2D.cardinalDirectionsList);
+        var cornerWallPositions = FindWallsInDirections(floorPositions, Direction2D.diagonalDirectionsList);
         // paint the walls onto the map
         foreach (var position in basicWallPositions)
+        {
+            tilemapVisualizer.PaintSingleBasicWall(position);
+        }
+        foreach (var position in cornerWallPositions)
         {
             tilemapVisualizer.PaintSingleBasicWall(position);
         }

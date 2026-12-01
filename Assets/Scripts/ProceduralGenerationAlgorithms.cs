@@ -182,6 +182,17 @@ public static class Direction2D
     };
 
     /// <summary>
+    /// List of diagonal directions as Vector2Int
+    /// </summary>
+    public static List<Vector2Int> diagonalDirectionsList = new List<Vector2Int>
+    {
+        Vector2Int.up + Vector2Int.right,
+        Vector2Int.down + Vector2Int.right,
+        Vector2Int.down + Vector2Int.left,
+        Vector2Int.up + Vector2Int.left
+    };
+
+    /// <summary>
     /// Get a random direction.
     /// </summary>
     /// <returns>Vector2Int direction</returns>
