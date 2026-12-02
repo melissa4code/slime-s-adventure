@@ -11,19 +11,26 @@ public class WallTiles : RuleTile<WallTiles.Neighbor>
     {
         public const int FloorTile = 3;
         public const int NotFloorTile = 4;
+        public const int NullTile = 5;
     }
 
     public override bool RuleMatch(int neighbor, TileBase tile)
     {
-        if (neighbor == Neighbor.FloorTile)
+        switch (neighbor)
         {
-            return floorTiles.Contains(tile) || tile is FloorTiles;
-        }
-        else if (neighbor == Neighbor.NotFloorTile)
-        {
-            return tile == null;
+            case Neighbor.FloorTile:
+                return IsFloorTile(tile);
+            case Neighbor.NotFloorTile:
+                return !IsFloorTile(tile);
+            case Neighbor.NullTile:
+                return tile == null;
         }
 
         return base.RuleMatch(neighbor, tile);
+    }
+
+    bool IsFloorTile(TileBase tile)
+    {
+        return floorTiles.Contains(tile) || tile is FloorTiles;
     }
 }
