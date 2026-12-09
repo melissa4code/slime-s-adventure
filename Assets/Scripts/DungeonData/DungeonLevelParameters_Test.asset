@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DungeonLevelParameters_Test
   m_EditorClassIdentifier: Assembly-CSharp::DungeonLevelSO
   minRoomDimensions: {x: 10, y: 10}
-  dungeonDimensions: {x: 50, y: 50}
+  dungeonDimensions: {x: 100, y: 100}
   roomOffset: 1
   randomWalkRooms: 1
   expandCorridors: 0
